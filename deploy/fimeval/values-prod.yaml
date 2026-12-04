@@ -66,18 +66,21 @@ tethys-app:
   scaleToZero:
     enabled: true
     hosts: ["fimeval.tethys.ciroh.org"]
-    # One replica stays up so users skip the cold start (~$3.5-4/mo at 250m/512Mi).
-    minReplicas: 1
-    maxReplicas: 2
+    # AGU week: two warm replicas, up to six, adding one per ~10 requests in
+    # flight (the chart default of 100 never scales). Revert to 1/2/100 after.
+    minReplicas: 2
+    maxReplicas: 6
+    targetPendingRequests: 10
     scaledownPeriod: 300
   pdb:
     enabled: true
   # Idles at ~30m CPU / ~330Mi; the chart default (1 CPU / 2Gi) made every cold
   # start ask Karpenter for a much bigger node than it needs. Limits stay as is.
+  # AGU week: raised from 250m/512Mi for the demo crowd; revert after.
   resources:
     requests:
-      cpu: 250m
-      memory: 512Mi
+      cpu: 500m
+      memory: 1Gi
 
 dask:
   serviceAccountName: fimeval
@@ -86,8 +89,14 @@ dask:
     resources:
       requests: { cpu: 100m, memory: 256Mi }
   worker:
+    # AGU week: on-demand so no spot reclaim fails a demo evaluation; revert to spot after.
     nodeSelector:
-      karpenter.sh/capacity-type: spot
+      karpenter.sh/capacity-type: on-demand
     env:
       FIMEVAL_TARGET_CRS: EPSG:5070
       FIMEVAL_S3_KEY_PREFIX: apps/fimeval/
+  # AGU week: two workers stay up so the first evaluations skip the node start,
+  # and up to eight (16 evaluations at once). Revert to 0/4 after.
+  autoscaler:
+    minimum: 2
+    maximum: 8
