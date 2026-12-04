@@ -28,9 +28,11 @@ CREATE DATABASE umami OWNER umami;
 SQL'
 
 # 2. The Secret Umami reads: the connection string and the secret that signs
-#    its login tokens.
+#    its login tokens. RDS requires SSL, and Umami's Postgres client treats
+#    sslmode=require as verify-full, which fails on the RDS certificate (not in
+#    the image's CAs); uselibpqcompat=true gives libpq's encrypt-only require.
 kubectl -n cirohportal create secret generic umami-secrets \
-  --from-literal=DATABASE_URL="postgresql://umami:${UMAMI_PW}@${DB}:5432/umami" \
+  --from-literal=DATABASE_URL="postgresql://umami:${UMAMI_PW}@${DB}:5432/umami?uselibpqcompat=true&sslmode=require" \
   --from-literal=APP_SECRET="$(openssl rand -hex 32)"
 unset UMAMI_PW
 ```
@@ -48,9 +50,10 @@ Open `http://localhost:3000`, sign in as `admin` / `umami`, and change the
 password under Settings > Profile. Keep it in the team's password manager, and
 add a login per teammate under Settings > Users.
 
-Only then add `ingress.yaml` (host `umami.tethys.ciroh.org` on the shared
-`ciroh-apps` load balancer; the `*.tethys.ciroh.org` record and wildcard
-certificate already cover it).
+Only then deploy `ingress.yaml`, which publishes it at
+`https://umami.tethys.ciroh.org` on the shared `ciroh-apps` load balancer (the
+`*.tethys.ciroh.org` record and wildcard certificate already cover it). On a
+fresh setup, move `ingress.yaml` aside for the first deploy.
 
 ## Adding an app
 
