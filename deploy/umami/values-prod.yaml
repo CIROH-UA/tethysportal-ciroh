@@ -1,0 +1,11 @@
+image:
+  repository: 456531024327.dkr.ecr.us-east-1.amazonaws.com/docker-hub/umamisoftware/umami
+  tag: '3.5.0'
+existingSecret: umami-secrets
+env:
+  DISABLE_TELEMETRY: '1'
+# The deploy workflow requires every app to have its own service account named
+# after it (it also links it to the apps S3 role, which Umami doesn't use).
+serviceAccount:
+  create: true
+  name: umami
