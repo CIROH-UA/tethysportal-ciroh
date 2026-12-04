@@ -6,6 +6,11 @@ tethys:
   mode: single
   standaloneApp: fimbench_gui
   publicProtocol: https
+  env:
+    # AGU week: two uvicorn workers per pod; the load test saturated one
+    # process (~7 s p95 on the home page). Remove after.
+    ASGI_PROCESSES:
+      value: '2'
 externalDatabase:
   host: ciroh-portal-db.cfmp1axs2tbt.us-east-1.rds.amazonaws.com
   port: 5432
@@ -18,8 +23,8 @@ ephemeralStorage:
 resources:
   requests:
     # AGU week: raised from 250m/512Mi for the demo crowd; revert after.
-    cpu: 500m
-    memory: 1Gi
+    cpu: '1'
+    memory: 1536Mi
     ephemeral-storage: 3Gi
   limits:
     memory: 2Gi
@@ -72,11 +77,11 @@ portalConfig:
 scaleToZero:
   enabled: true
   hosts: ["fimbench.tethys.ciroh.org"]
-  # AGU week: two warm replicas, up to six, adding one per ~10 requests in
+  # AGU week: three warm replicas, up to six, adding one per ~5 requests in
   # flight (the chart default of 100 never scales). Revert to 1/2/100 after.
-  minReplicas: 2
+  minReplicas: 3
   maxReplicas: 6
-  targetPendingRequests: 10
+  targetPendingRequests: 5
   scaledownPeriod: 300
 pdb:
   enabled: true
