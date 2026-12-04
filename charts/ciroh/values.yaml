@@ -151,6 +151,13 @@ portalConfig:
           profile: Username and name
           email: Email address
       SOCIAL_AUTH_LOGIN_REDIRECT_URL: /apps/
+      # Google, GitHub and ORCID sign-in turn on when their client ids are in
+      # ciroh-portal-secrets (conf/portal-config.d/10-oauth.sh). Each sign-in gets
+      # its own account; no linking by email, since portal account emails aren't
+      # verified. Key Google accounts by `sub`, not email (set before any link exists).
+      SOCIAL_AUTH_GOOGLE_OAUTH2_USE_UNIQUE_USER_ID: true
+      SOCIAL_AUTH_GITHUB_SCOPE:
+        - user:email
     TETHYS_PORTAL_CONFIG:
       ENABLE_OPEN_PORTAL: true
       BYPASS_TETHYS_HOME_PAGE: false
