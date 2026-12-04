@@ -10,10 +10,6 @@ tethys-app:
       # The app's own folder (see "Files on S3" in the top-level README).
       FIMEVAL_S3_KEY_PREFIX:
         value: apps/fimeval/
-      # AGU week: two uvicorn workers per pod; the load test saturated one
-      # process (~7 s p95 on the home page). Remove after.
-      ASGI_PROCESSES:
-        value: '2'
     initContainers:
       waitForDb: false
   externalDatabase:
