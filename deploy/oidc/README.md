@@ -15,6 +15,12 @@ live in an app repo (each app merges to its own main):
   leading slash (hardcoded in `accounts/base.html`, and the default favicon
   setting); django-storages' S3 backend rejects those, so the login and error
   pages 500 under `s3Static`. Stripping the leading slash makes them resolve.
+* `ciroh_portal_analytics.py` adds the Umami analytics script
+  (`https://umami.tethys.ciroh.org`, see `../umami`) to an app's HTML pages
+  (`UmamiMiddleware`). An app turns it on in its overlay: add the middleware to
+  `MIDDLEWARE` and set `UMAMI_WEBSITE_ID` (under `tethys.env`) to its website id
+  in Umami. Only once the app's image is built on a base that has it, or the app
+  fails to start. Tests: `test_ciroh_portal_analytics.py` (not baked in).
 * `templates/` the CIROH branded, sign in only login page
   (`accounts_base.html`, `login.html`, `social_buttons.html`), baked over
   Tethys's copies. App name free, so every app shares one login.
