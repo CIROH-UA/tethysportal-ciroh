@@ -1,0 +1,6 @@
+apiVersion: v2
+name: umami
+description: Umami web analytics for the CIROH portal apps.
+type: application
+version: 0.1.0
+appVersion: '3.5.0'

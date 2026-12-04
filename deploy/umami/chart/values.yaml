@@ -1,0 +1,12 @@
+image:
+  repository: umamisoftware/umami
+  tag: '3.5.0'
+# Holds DATABASE_URL and APP_SECRET; created by hand (see ../README.md).
+existingSecret: umami-secrets
+env: {}
+resources:
+  requests: { cpu: 100m, memory: 256Mi }
+  limits: { memory: 1Gi }
+serviceAccount:
+  create: true
+  name: umami
