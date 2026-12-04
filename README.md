@@ -234,6 +234,26 @@ helm rollback <release> <number_release> --namespace <namespace>
 
 More on this in the following [medium article](https://medium.com/nerd-for-tech/kubernetes-helm-error-upgrade-failed-another-operation-install-upgrade-rollback-is-in-progress-52ea2c6fcda9)
 
+#### Google, GitHub and ORCID sign-in
+
+Each of these buttons appears on the login page only when its client id and secret are in `ciroh-portal-secrets` (see `conf/portal-config.d/10-oauth.sh`). Register one OAuth client per provider with these callback URLs:
+
+| Provider | Register at | Callback URL | Secret keys |
+|---|---|---|---|
+| Google | Google Cloud console → APIs & Services → Credentials → OAuth client ID (Web application) | `https://tethys.ciroh.org/oauth2/complete/google-oauth2/` | `GOOGLE_OAUTH2_CLIENT_ID`, `GOOGLE_OAUTH2_CLIENT_SECRET` |
+| GitHub | Organization settings → Developer settings → OAuth Apps | `https://tethys.ciroh.org/oauth2/complete/github/` | `GITHUB_OAUTH_CLIENT_ID`, `GITHUB_OAUTH_CLIENT_SECRET` |
+| ORCID | orcid.org → Developer tools (public API) | `https://tethys.ciroh.org/oauth2/complete/orcid/` | `ORCID_CLIENT_ID`, `ORCID_CLIENT_SECRET` |
+
+Add both keys of a provider together (an id without its secret stops the portal from starting), then restart the portal (or deploy a release) so the init container picks them up:
+
+```bash
+kubectl -n cirohportal patch secret ciroh-portal-secrets --type merge -p \
+  "{\"stringData\":{\"GOOGLE_OAUTH2_CLIENT_ID\":\"$ID\",\"GOOGLE_OAUTH2_CLIENT_SECRET\":\"$SECRET\"}}"
+kubectl -n cirohportal rollout restart deployment cirohportal-prod
+```
+
+Each provider's first sign-in creates its own portal account; accounts are not joined by email, because portal account emails are not verified. Someone who already has an account can connect Google, GitHub or ORCID to it from their user settings page.
+
 ### 5 · Troubleshooting
 
 - When the `tofu destroy` command does not work in one run, it can be du to a couple of reasons:

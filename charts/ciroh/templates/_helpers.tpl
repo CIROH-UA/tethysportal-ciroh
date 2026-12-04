@@ -124,6 +124,42 @@ Environment shared by the tethys-init container and the web container.
       name: {{ include "ciroh.secretName" . }}
       key: HYDROSHARE_SECRET_ID
       optional: true
+- name: GOOGLE_OAUTH2_CLIENT_ID
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "ciroh.secretName" . }}
+      key: GOOGLE_OAUTH2_CLIENT_ID
+      optional: true
+- name: GOOGLE_OAUTH2_CLIENT_SECRET
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "ciroh.secretName" . }}
+      key: GOOGLE_OAUTH2_CLIENT_SECRET
+      optional: true
+- name: GITHUB_OAUTH_CLIENT_ID
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "ciroh.secretName" . }}
+      key: GITHUB_OAUTH_CLIENT_ID
+      optional: true
+- name: GITHUB_OAUTH_CLIENT_SECRET
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "ciroh.secretName" . }}
+      key: GITHUB_OAUTH_CLIENT_SECRET
+      optional: true
+- name: ORCID_CLIENT_ID
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "ciroh.secretName" . }}
+      key: ORCID_CLIENT_ID
+      optional: true
+- name: ORCID_CLIENT_SECRET
+  valueFrom:
+    secretKeyRef:
+      name: {{ include "ciroh.secretName" . }}
+      key: ORCID_CLIENT_SECRET
+      optional: true
 - name: OIDC_RSA_PRIVATE_KEY
   valueFrom:
     secretKeyRef:
