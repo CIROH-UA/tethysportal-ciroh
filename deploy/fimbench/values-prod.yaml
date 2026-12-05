@@ -1,10 +1,14 @@
 image:
   repository: 456531024327.dkr.ecr.us-east-1.amazonaws.com/docker-hub/awiciroh/tethysapp-fimbench
-  tag: 7fe877e182b051e844bbec4bf684379a2ee2c6ba
+  tag: e7c47f86637b1c1c2aa290d34084e4dafd138b59
   pullPolicy: Always
 tethys:
   mode: single
   standaloneApp: fimbench_gui
+  env:
+    # Its website in Umami (umami.tethys.ciroh.org).
+    UMAMI_WEBSITE_ID:
+      value: 7fc1d883-bdd7-489b-8e28-a76bbb67ef54
   publicProtocol: https
 externalDatabase:
   host: ciroh-portal-db.cfmp1axs2tbt.us-east-1.rds.amazonaws.com
@@ -54,6 +58,8 @@ portalConfig:
     MIDDLEWARE:
       # Signing out of the app also ends the portal session (see deploy/oidc).
       - ciroh_portal_oidc.PortalLogoutMiddleware
+      # Umami page-view analytics (umami.tethys.ciroh.org, see deploy/oidc).
+      - ciroh_portal_analytics.UmamiMiddleware
     OAUTH_CONFIG:
       SOCIAL_AUTH_LOGIN_REDIRECT_URL: /
       SOCIAL_AUTH_TETHYS_PORTAL_SCOPE:
