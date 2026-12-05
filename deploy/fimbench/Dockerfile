@@ -4,7 +4,7 @@
 # Build context is the portal repo root; the app comes from the apps/fimbench
 # submodule (Aquaveo/fimbench-gui). React frontend builds with Vite into the
 # app's public/ tree, which uv pip install picks up via package-data.
-ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_639eda75d3773cbd01655294c4b09d39ce734dff
+ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_1a40c56292cf23efbd9e003bbac4bb72bc7984c4
 ARG UVX_RUNTIME=ghcr.io/aquaveo/tethys-uvx:runtime-base
 
 FROM ${UVX_BUILDER} AS builder

@@ -8,7 +8,7 @@
 #          App A at runtime; installed from the submodule, not deployed on its own)
 # GDAL is required at runtime (App B calls gdal.Open on MRMS grib), so it is
 # installed from apt and the matching gdal Python binding is added to the env.
-ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_639eda75d3773cbd01655294c4b09d39ce734dff
+ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_1a40c56292cf23efbd9e003bbac4bb72bc7984c4
 ARG UVX_RUNTIME=ghcr.io/aquaveo/tethys-uvx:runtime-base
 
 FROM ${UVX_BUILDER} AS builder
