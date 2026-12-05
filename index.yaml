@@ -3,7 +3,7 @@ entries:
   ciroh:
   - apiVersion: v2
     appVersion: 0.0.1
-    created: "2026-12-04T23:20:35.597778386Z"
+    created: "2026-12-05T00:12:57.720947253Z"
     dependencies:
     - condition: postgis.enabled
       name: postgis
@@ -14,7 +14,7 @@ entries:
       repository: oci://ghcr.io/valkey-io/valkey-helm
       version: 0.10.0
     description: Tethys portal for CIROH
-    digest: 269a69adad42eeb1974a0b84bb8af9d7e3430e965b6ea6fee776299475e5bc38
+    digest: ce1e6cd3bf6b918b1d27618f93dc479bf9291c1cc14b85b8af7dc9339380e71e
     name: ciroh
     type: application
     urls:
@@ -102,4 +102,4 @@ entries:
     urls:
     - https://CIROH-UA.github.io/tethysportal-ciroh/ciroh-0.1.6.tgz
     version: 0.1.6
-generated: "2026-12-04T23:20:35.594832425Z"
+generated: "2026-12-05T00:12:57.718462461Z"
