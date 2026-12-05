@@ -10,6 +10,11 @@ numpy==1.26.4
 # portal image runs.
 scipy<1.18
 
+# xarray 2026.12 requires numpy>=2.2 and imports numpy.lib.array_utils (numpy 2
+# only) -> teehr's `import xarray` crashes the fimserve import check. 2026.9.x is
+# the last line that accepts numpy 1.26.
+xarray<2026.12
+
 zarr>=3,<3.1
 
 # Security pins - bump transitive deps off versions flagged High by the Grype
