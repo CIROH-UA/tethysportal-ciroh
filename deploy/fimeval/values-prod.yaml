@@ -97,11 +97,16 @@ dask:
     # AGU week: on-demand so no spot reclaim fails a demo evaluation; revert to spot after.
     nodeSelector:
       karpenter.sh/capacity-type: on-demand
+    # AGU week: Karpenter consolidation evicted workers to pack nodes; keep it
+    # from interrupting an evaluation. Remove after.
+    annotations:
+      karpenter.sh/do-not-disrupt: "true"
     env:
       FIMEVAL_TARGET_CRS: EPSG:5070
       FIMEVAL_S3_KEY_PREFIX: apps/fimeval/
-  # AGU week: two workers stay up so the first evaluations skip the node start,
-  # and up to eight (16 evaluations at once). Revert to 0/4 after.
+  # AGU week: six workers, fixed. With room to scale down, the autoscaler closed
+  # the two busy workers while new ones still waited for nodes (2026-12-05 load
+  # test). Revert to 0/4 after.
   autoscaler:
-    minimum: 2
-    maximum: 8
+    minimum: 6
+    maximum: 6

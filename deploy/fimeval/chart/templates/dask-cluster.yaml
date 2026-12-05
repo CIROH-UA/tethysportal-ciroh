@@ -47,6 +47,11 @@ spec:
             {{- toYaml .Values.dask.scheduler.resources | nindent 12 }}
   worker:
     replicas: 0
+    {{- with .Values.dask.worker.annotations }}
+    metadata:
+      annotations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
     spec:
       serviceAccountName: {{ .Values.dask.serviceAccountName }}
       {{- with .Values.dask.worker.nodeSelector }}
