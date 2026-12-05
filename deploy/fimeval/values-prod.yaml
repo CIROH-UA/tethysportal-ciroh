@@ -1,7 +1,7 @@
 tethys-app:
   image:
     repository: 456531024327.dkr.ecr.us-east-1.amazonaws.com/docker-hub/awiciroh/tethysapp-fimeval-gui
-    tag: "e7c47f86637b1c1c2aa290d34084e4dafd138b59"
+    tag: "b0d915e5f04a176dff106a3d409f3547d466ad92"
     pullPolicy: IfNotPresent
   tethys:
     mode: single
