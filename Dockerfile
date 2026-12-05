@@ -59,6 +59,8 @@ COPY --chmod=0644 conf/portal_storage.py /opt/portal/portal_storage.py
 # Portal-owned OIDC validator: adds preferred_username/name/email claims so apps
 # show the real name instead of the sub UUID; on PYTHONPATH=/opt/portal.
 COPY --chmod=0644 conf/portal_oidc.py /opt/portal/portal_oidc.py
+# Portal-owned ORCID backend: no redirect_state, which ORCID rejects; on PYTHONPATH=/opt/portal.
+COPY --chmod=0644 conf/portal_orcid.py /opt/portal/portal_orcid.py
 
 # NOTE: the DB bootstrap + portal seed are DEV-ONLY tools and live in dev/ — they are
 # deliberately NOT baked into this image. The docker-compose dev stack mounts dev/ and

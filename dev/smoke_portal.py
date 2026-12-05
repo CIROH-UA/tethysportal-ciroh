@@ -14,6 +14,7 @@ import django
 # Extend when the portal config names a new class or module.
 REQUIRED = [
     "portal_oidc.CirohOIDCValidator",
+    "portal_orcid.CirohORCIDOAuth2",
     "portal_storage.PortalStaticS3Storage",
     "tethysext.ciroh_theme",
     "tethys_services.backends.hydroshare.HydroShareOAuth2",

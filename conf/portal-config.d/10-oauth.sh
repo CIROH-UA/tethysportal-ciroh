@@ -34,4 +34,4 @@ PY
 }
 add_provider social_core.backends.google.GoogleOAuth2 GOOGLE_OAUTH2 GOOGLE_OAUTH2_CLIENT_ID GOOGLE_OAUTH2_CLIENT_SECRET
 add_provider social_core.backends.github.GithubOAuth2 GITHUB GITHUB_OAUTH_CLIENT_ID GITHUB_OAUTH_CLIENT_SECRET
-add_provider social_core.backends.orcid.ORCIDOAuth2 ORCID ORCID_CLIENT_ID ORCID_CLIENT_SECRET
+add_provider portal_orcid.CirohORCIDOAuth2 ORCID ORCID_CLIENT_ID ORCID_CLIENT_SECRET
