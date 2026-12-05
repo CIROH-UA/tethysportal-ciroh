@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# CIROH: inject OAuth secrets (HydroShare, OIDC, Google, GitHub, ORCID) from env into OAUTH_CONFIG. Runs in every
+# CIROH: inject OAuth secrets (HydroShare, OIDC, Google, GitHub) from env into OAUTH_CONFIG. Runs in every
 # container via portal-config.sh, so both the init/provision path and the web pods pick them up.
 if [ -n "${HYDROSHARE_CLIENT_ID:-}" ]; then
   tethys settings --set OAUTH_CONFIG.SOCIAL_AUTH_HYDROSHARE_KEY "${HYDROSHARE_CLIENT_ID}"
@@ -34,4 +34,3 @@ PY
 }
 add_provider social_core.backends.google.GoogleOAuth2 GOOGLE_OAUTH2 GOOGLE_OAUTH2_CLIENT_ID GOOGLE_OAUTH2_CLIENT_SECRET
 add_provider social_core.backends.github.GithubOAuth2 GITHUB GITHUB_OAUTH_CLIENT_ID GITHUB_OAUTH_CLIENT_SECRET
-add_provider social_core.backends.orcid.ORCIDOAuth2 ORCID ORCID_CLIENT_ID ORCID_CLIENT_SECRET

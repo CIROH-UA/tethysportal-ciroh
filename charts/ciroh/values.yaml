@@ -151,7 +151,7 @@ portalConfig:
           profile: Username and name
           email: Email address
       SOCIAL_AUTH_LOGIN_REDIRECT_URL: /apps/
-      # Google, GitHub and ORCID sign-in turn on when their client ids are in
+      # Google and GitHub sign-in turn on when their client ids are in
       # ciroh-portal-secrets (conf/portal-config.d/10-oauth.sh). Each sign-in gets
       # its own account; no linking by email, since portal account emails aren't
       # verified. Key Google accounts by `sub`, not email (set before any link exists).
