@@ -89,6 +89,10 @@ tethys-app:
 
 dask:
   serviceAccountName: fimeval
+  # AGU week: Karpenter consolidation evicted the workers, and then the scheduler
+  # (which restarts every worker); keep it from interrupting evaluations. Remove after.
+  annotations:
+    karpenter.sh/do-not-disrupt: "true"
   # Always on; idles at ~10m CPU / ~70Mi.
   scheduler:
     resources:
@@ -97,10 +101,6 @@ dask:
     # AGU week: on-demand so no spot reclaim fails a demo evaluation; revert to spot after.
     nodeSelector:
       karpenter.sh/capacity-type: on-demand
-    # AGU week: Karpenter consolidation evicted workers to pack nodes; keep it
-    # from interrupting an evaluation. Remove after.
-    annotations:
-      karpenter.sh/do-not-disrupt: "true"
     env:
       FIMEVAL_TARGET_CRS: EPSG:5070
       FIMEVAL_S3_KEY_PREFIX: apps/fimeval/
