@@ -46,6 +46,8 @@ tethys-app:
 dask:
   enabled: true
   serviceAccountName: fimeval-dask
+  # Scheduler and worker pod annotations, e.g. karpenter.sh/do-not-disrupt.
+  annotations: {}
   # unified dask CLI; scheduler/worker are subcommands
   binary: /opt/conda/envs/tethys/bin/dask
   image:
@@ -63,8 +65,6 @@ dask:
     nthreads: 2
     memoryLimit: 12GiB
     nodeSelector: {}
-    # Pod annotations, e.g. karpenter.sh/do-not-disrupt.
-    annotations: {}
     env: {}
     resources:
       requests: { cpu: '2', memory: 12Gi, ephemeral-storage: 20Gi }

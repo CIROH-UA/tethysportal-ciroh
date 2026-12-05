@@ -5,6 +5,11 @@ metadata:
   name: {{ include "fimeval.daskName" . }}
 spec:
   scheduler:
+    {{- with .Values.dask.annotations }}
+    metadata:
+      annotations:
+        {{- toYaml . | nindent 8 }}
+    {{- end }}
     service:
       type: ClusterIP
       selector:
@@ -47,7 +52,7 @@ spec:
             {{- toYaml .Values.dask.scheduler.resources | nindent 12 }}
   worker:
     replicas: 0
-    {{- with .Values.dask.worker.annotations }}
+    {{- with .Values.dask.annotations }}
     metadata:
       annotations:
         {{- toYaml . | nindent 8 }}
