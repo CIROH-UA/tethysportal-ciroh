@@ -1,7 +1,7 @@
 tethys-app:
   image:
     repository: 456531024327.dkr.ecr.us-east-1.amazonaws.com/docker-hub/awiciroh/tethysapp-fimeval-gui
-    tag: "65e3737c91c3a847aec67275aaf4a0bfe6cee675"
+    tag: "e7c47f86637b1c1c2aa290d34084e4dafd138b59"
     pullPolicy: IfNotPresent
   tethys:
     mode: single
@@ -10,6 +10,9 @@ tethys-app:
       # The app's own folder (see "Files on S3" in the top-level README).
       FIMEVAL_S3_KEY_PREFIX:
         value: apps/fimeval/
+      # Its website in Umami (umami.tethys.ciroh.org).
+      UMAMI_WEBSITE_ID:
+        value: 248f1d7d-8917-44a5-9930-9644d367dd2a
     initContainers:
       waitForDb: false
   externalDatabase:
@@ -48,6 +51,8 @@ tethys-app:
       MIDDLEWARE:
         # Signing out of the app also ends the portal session (see deploy/oidc).
         - ciroh_portal_oidc.PortalLogoutMiddleware
+        # Umami page-view analytics (umami.tethys.ciroh.org, see deploy/oidc).
+        - ciroh_portal_analytics.UmamiMiddleware
       OAUTH_CONFIG:
         SOCIAL_AUTH_LOGIN_REDIRECT_URL: /
         SOCIAL_AUTH_TETHYS_PORTAL_SCOPE:

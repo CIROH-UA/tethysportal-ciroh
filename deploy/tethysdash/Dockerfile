@@ -8,7 +8,7 @@
 # BUILD time by reading reactapp/config/production.env (which the app gitignores),
 # so deploy/tethysdash/production.env is copied in before `npm run build` to point
 # the SPA at the single-app root ("/") and at the per-subdomain WebSocket.
-ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_639eda75d3773cbd01655294c4b09d39ce734dff
+ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_1a40c56292cf23efbd9e003bbac4bb72bc7984c4
 ARG UVX_RUNTIME=ghcr.io/aquaveo/tethys-uvx:runtime-base
 
 FROM ${UVX_BUILDER} AS builder

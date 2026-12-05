@@ -65,7 +65,7 @@ on:
 
 env:
   DOCKER_HUB_ORG: awiciroh
-  DEFAULT_BUILDER: awiciroh/ciroh-tethys:builder_639eda75d3773cbd01655294c4b09d39ce734dff
+  DEFAULT_BUILDER: awiciroh/ciroh-tethys:builder_1a40c56292cf23efbd9e003bbac4bb72bc7984c4
   # Keep DEFAULT_BUILDER and `ARG UVX_BUILDER` in deploy/*/Dockerfile on the same base.
   # key = deploy/<key>/Dockerfile. builder is optional (defaults to DEFAULT_BUILDER;
   # set it only for an app that can't move to the default yet, and say why);

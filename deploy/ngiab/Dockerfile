@@ -6,7 +6,7 @@
 # deploy/ngiab. DuckDB httpfs+aws extensions are baked in (the app LOADs them from
 # DUCKDB_HOME at runtime with autoinstall/autoload off, so run ingest needs them
 # present).
-ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_639eda75d3773cbd01655294c4b09d39ce734dff
+ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_1a40c56292cf23efbd9e003bbac4bb72bc7984c4
 ARG UVX_RUNTIME=ghcr.io/aquaveo/tethys-uvx:runtime-base
 
 FROM ${UVX_BUILDER} AS builder

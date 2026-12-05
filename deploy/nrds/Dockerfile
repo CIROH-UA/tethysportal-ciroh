@@ -5,7 +5,7 @@
 # submodule (CIROH-UA/nrds-client, package tethysapp.nrds) and deps come from
 # deploy/nrds. The slim hydrofabric index is gitignored/generated, so it must be
 # built here before install (else the parquet 403s from S3 at runtime).
-ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_639eda75d3773cbd01655294c4b09d39ce734dff
+ARG UVX_BUILDER=awiciroh/ciroh-tethys:builder_1a40c56292cf23efbd9e003bbac4bb72bc7984c4
 ARG UVX_RUNTIME=ghcr.io/aquaveo/tethys-uvx:runtime-base
 
 FROM ${UVX_BUILDER} AS builder
