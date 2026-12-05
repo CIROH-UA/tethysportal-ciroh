@@ -15,6 +15,11 @@ scipy<1.18
 # the last line that accepts numpy 1.26.
 xarray<2026.12
 
+# dataretrieval 1.5 (2026-12-02) turns dataretrieval.nwis into an ImportError
+# (USGS is retiring the legacy waterservices endpoints); teehr 0.5 still imports
+# it -> fimserve import check fails. Drop the cap once teehr moves to waterdata.
+dataretrieval<1.5
+
 zarr>=3,<3.1
 
 # Security pins - bump transitive deps off versions flagged High by the Grype
