@@ -21,9 +21,8 @@ ephemeralStorage:
 # no longer takes the chart's 1 CPU / 2Gi default.
 resources:
   requests:
-    # AGU week: raised from 250m/512Mi for the demo crowd; revert after.
-    cpu: '1'
-    memory: 1536Mi
+    cpu: 250m
+    memory: 512Mi
     ephemeral-storage: 3Gi
   limits:
     memory: 2Gi
@@ -78,11 +77,9 @@ portalConfig:
 scaleToZero:
   enabled: true
   hosts: ["fimbench.tethys.ciroh.org"]
-  # AGU week: three warm replicas, up to six, adding one per ~5 requests in
-  # flight (the chart default of 100 never scales). Revert to 1/2/100 after.
-  minReplicas: 3
-  maxReplicas: 6
-  targetPendingRequests: 5
+  # One replica stays up so users skip the cold start (~$3.5-4/mo at 250m/512Mi).
+  minReplicas: 1
+  maxReplicas: 2
   scaledownPeriod: 300
 pdb:
   enabled: true
