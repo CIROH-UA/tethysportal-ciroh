@@ -44,6 +44,9 @@ secrets:
       key: SWEML_OIDC_CLIENT_ID
     - name: TETHYS_PORTAL_OIDC_SECRET
       key: SWEML_OIDC_CLIENT_SECRET
+    # The reader role in 858933856877 refuses AssumeRole without its ExternalId.
+    - name: SWEML_S3_READER_EXTERNAL_ID
+      key: SWEML_S3_READER_EXTERNAL_ID
 portalConfig:
   settings:
     ENABLE_OPEN_SIGNUP: false
